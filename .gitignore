@@ -1,0 +1,83 @@
+.env
+## ==========================================
+# 1. GenAI / AI Specific (Crucial)
+# ==========================================
+# API keys and environment variables (Never commit these!)
+.env
+.env.local
+.env.*
+secrets.json
+
+# Local Large Language Models (LLMs) and Vector DBs
+# (Prevents tracking massive multi-GB binary files)
+*.bin
+*.onnx
+*.gguf
+*.pt
+*.pth
+*.ckpt
+chroma_db/
+faiss_index/
+pinecone_cache/
+.qdrant/
+
+# AI Outputs, Logs, and Local Caching
+logs/
+results/
+model_output/
+*.log
+.cache/
+.huggingface/
+
+# Large Datasets / Media
+data/
+datasets/
+*.csv
+*.jsonl
+*.parquet
+img/
+
+# ==========================================
+# 2. Standard Python Environment & Packages
+# ==========================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Distribution / Packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+
+# ==========================================
+# 3. Development Tools & IDEs
+# ==========================================
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# VS Code and PyCharm
+.vscode/
+.idea/
+
+# OS-generated files
+.DS_Store
+Thumbs.db

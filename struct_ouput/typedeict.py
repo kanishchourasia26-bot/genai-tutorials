@@ -1,0 +1,26 @@
+from langchain_groq import ChatGroq
+from dotenv import load_dotenv
+import os
+from typing import TypedDict,Annotated
+
+load_dotenv()
+llm = ChatGroq(
+    model="openai/gpt-oss-120b",
+    temperature=0.6,
+    groq_api_key=os.getenv("GROQ_API_KEY")
+)
+
+
+class Review(TypedDict):
+    summary: Annotated[str,"A brief summary of the paragraph"]
+    sentiment: Annotated[str,"A sentiment behibnd this "]
+
+structured_model = llm.with_structured_output(Review)
+
+result = structured_model.invoke(
+    """The hardware is great, but the software feels bloated.
+    There are too many pre-installed apps that I can't remove.
+    Also, the UI looks outdated compared to other brands.
+    Hoping for a software update to fix this."""
+)
+print(result)
