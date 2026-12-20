@@ -22,7 +22,7 @@ template2 = PromptTemplate(
     input_variables=['text']
 )
 
-prompt1 = template1.invoke({'topic':'black hole'})
+prompt1 = template1.invoke({'topic':'rohit sharma'})
 result1=llm.invoke(prompt1)
 
 prompt2 = template2.invoke({'text':result1.content})
